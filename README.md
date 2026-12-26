@@ -57,3 +57,9 @@ The reference stage computes the original decision and two generation margins. T
 
 Cache files are keyed by input and configuration. Use a fresh cache directory via the same --cache argument in all five commands after changing code or model files. Do not publish the cache or task inputs.
 
+
+## Verify the text features
+
+Run `.base/bin/python audit_rules.py /path/to/train.json` on the organizers' original grouped training JSON. This needs only NumPy. It reports the numerator, denominator and rate by writing class for the punctuation union and its four components, script and language routes, quotation cues, and the feature families contributing to the continuous narration score. Add `--topics` with the multilingual E5 files installed to include narrative routing and the prose-review subset.
+
+The punctuation union fires on a hash, two adjacent ASCII sentence marks, at least two asterisks, or at least two underscores. For a reference decision outside the direct-generation class, it fixes the editing margin on the refined side. Language and style cues modify margins and reader selection. See the functions marks, cues, voice, style_amount and narrative in src/predict198.py and src/predict212.py. The audit calls those same functions. It does not tune any parameters.
