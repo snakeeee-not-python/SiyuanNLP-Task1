@@ -1,0 +1,12 @@
+.base/
+.direct/
+models/
+runs/
+cache/
+*.zip
+*.npz
+*.safetensors
+__pycache__/
+testp*.json
+prediction.json
+.env
